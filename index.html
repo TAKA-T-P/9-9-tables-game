@@ -45,14 +45,14 @@
   .panel h2{ font-size:17px; margin:2px 0 12px; text-align:center; color:#ff7eb6; }
   .grid-dan{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .danbtn, .optbtn{
-    border:none; border-radius:16px; padding:14px 4px; font-size:18px; font-weight:800;
+    border:none; border-radius:16px; padding:9px 4px; font-size:18px; font-weight:800;
     color:#fff; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.18); transition:transform .06s;
     background: var(--blue);
   }
   .danbtn:nth-child(3n+1){ background:var(--pink); }
   .danbtn:nth-child(3n+2){ background:var(--green); }
   .danbtn:nth-child(3n){ background:var(--purple); }
-  .danbtn.master{ grid-column:1 / -1; background:linear-gradient(90deg,#ff9f43,#ff5fa2); font-size:20px; padding:16px; }
+  .danbtn.master{ grid-column:1 / -1; background:linear-gradient(90deg,#ff9f43,#ff5fa2); font-size:20px; padding:11px; }
   .danbtn:active,.optbtn:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.18); }
   .danbtn.selected,.optbtn.selected{ outline:4px solid #fff; transform:translateY(2px); filter:brightness(1.08); }
 
@@ -134,12 +134,12 @@
 
   /* ===== テンキー ===== */
   .pad{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
-    padding:10px 12px calc(14px + env(safe-area-inset-bottom));
+    display:grid; grid-template-columns:repeat(3,1fr); gap:7px;
+    padding:7px 10px calc(10px + env(safe-area-inset-bottom));
     background:rgba(255,255,255,.55);
   }
   .key{
-    border:none; border-radius:18px; min-height:62px; font-size:30px; font-weight:900;
+    border:none; border-radius:18px; min-height:52px; font-size:30px; font-weight:900;
     color:#fff; cursor:pointer; background:var(--blue); box-shadow:0 5px 0 #2f7fd6;
     transition:transform .05s, box-shadow .05s;
   }
@@ -441,7 +441,7 @@ function refreshAll(){
   $('progress').textContent=`${Math.min(state.current+1,state.count)}もん目／${state.count}もん`;
 }
 function reelTransform(){
-  const off=reelWrap.clientHeight/2 - ROW_H/2;
+  const off=Math.round(reelWrap.clientHeight*0.38) - ROW_H/2;
   reel.style.transform=`translateY(${off - state.current*ROW_H}px)`;
 }
 
